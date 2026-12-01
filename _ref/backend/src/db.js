@@ -143,19 +143,25 @@ function localDay(d) {
 function ensureDemoStudyRecords() {
   const user = db.prepare("SELECT id FROM users WHERE username = 'demo'").get()
   if (!user) return
-  const existing = db.prepare('SELECT COUNT(*) AS n FROM studyRecords WHERE userId = ?').get(user.id)
-  if (existing.n > 0) return
-
   const nowD = new Date()
   const diffToMonday = (nowD.getDay() + 6) % 7
   const monday = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - diffToMonday)
+  const mondayStr = localDay(monday)
   const today = localDay(nowD)
+  // 只要「本周」还没有记录就补一份，换周/过几天再打开首页同样有曲线
+  const weekCount = db
+    .prepare('SELECT COUNT(*) AS n FROM studyRecords WHERE userId = ? AND day >= ?')
+    .get(user.id, mondayStr)
+  if (weekCount.n > 0) return
+  // 按建档顺序取前两个孩子（第一个是「当前查看」的孩子，用完整分钟数）
+  const kids = db.prepare('SELECT id FROM children WHERE userId = ? ORDER BY rowid').all(user.id).slice(0, 2)
+  if (kids.length === 0) return
   // 周一 ~ 周日的示例分钟数，第二个孩子按 0.7 折算
   const plan = [38, 52, 24, 61, 45, 30, 18]
   const insert = db.prepare(
     'INSERT INTO studyRecords (id, userId, childId, day, minutes, updatedAt) VALUES (@id, @userId, @childId, @day, @minutes, @updatedAt)'
   )
-  ;['c1', 'c2'].forEach((childId, ci) => {
+  kids.forEach(({ id: childId }, ci) => {
     plan.forEach((min, i) => {
       const day = localDay(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i))
       if (day > today) return
