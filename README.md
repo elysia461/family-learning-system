@@ -15,6 +15,8 @@ tools/                   辅助脚本（截图等）
 
 ## 跑起来
 
+环境：Node.js ≥ 22.5（后端用了内置的 `node:sqlite`）。
+
 后端（同时提供 API 和网页静态托管）：
 
 ```bash
@@ -53,9 +55,9 @@ npm run build      # 产物进 dist/，后端直接托管
 | --- | --- |
 | ![分析](docs/screenshots/w5_analysis.png) | ![奖状](docs/screenshots/w6_awards.png) |
 
-| 第三方平台接入 | |
-| --- | --- |
-| ![平台](docs/screenshots/w7_platform.png) | |
+第三方平台接入
+
+![平台](docs/screenshots/w7_platform.png)
 
 **安卓端**
 
