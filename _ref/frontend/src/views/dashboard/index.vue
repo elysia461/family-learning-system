@@ -1,5 +1,13 @@
 <template>
   <div class="page">
+    <div class="page-head">
+      <div>
+        <div class="page-title">本周概览</div>
+        <div class="page-sub">任务、学习时长与待办，一屏看完这一周。</div>
+      </div>
+      <div class="page-mark">WEEK · REPORT</div>
+    </div>
+
     <el-row :gutter="16">
       <el-col v-for="card in cards" :key="card.label" :xs="12" :sm="12" :md="6">
         <el-card shadow="never" class="stat-card">
@@ -73,10 +81,12 @@ const studyTimeOption = computed(() => ({
   series: [
     {
       type: 'line',
-      smooth: true,
-      areaStyle: { opacity: 0.15 },
-      itemStyle: { color: '#0d9488' },
-      lineStyle: { width: 3, color: '#0d9488' },
+      smooth: false,
+      symbol: 'circle',
+      symbolSize: 5,
+      areaStyle: { color: 'rgba(22, 104, 184, 0.10)' },
+      itemStyle: { color: '#1668b8', borderColor: '#ffffff', borderWidth: 1 },
+      lineStyle: { width: 1.5, color: '#1668b8' },
       data: studyTime.value.minutes,
     },
   ],
@@ -130,28 +140,28 @@ watch(currentChild, load)
 }
 
 .stat-icon--green {
-  background: #e8f6ee;
-  color: #16a34a;
+  background: #eef6f1;
+  color: #2f7d4f;
 }
 
 .stat-icon--amber {
-  background: #fdf2e3;
-  color: #d97706;
+  background: #fbf4e6;
+  color: #a8701c;
 }
 
 .stat-icon--rose {
-  background: #fdecec;
-  color: #e11d48;
+  background: #fbeeec;
+  color: var(--alarm);
 }
 .stat-value {
   font-size: 24px;
   font-weight: 700;
-  color: #303133;
+  color: var(--ink);
   line-height: 1.2;
 }
 .stat-label {
   font-size: 13px;
-  color: #909399;
+  color: var(--ink-faint);
 }
 .todo-card {
   min-height: 320px;
@@ -161,7 +171,7 @@ watch(currentChild, load)
   align-items: flex-start;
   gap: 10px;
   padding: 10px 0;
-  border-bottom: 1px dashed #ebeef5;
+  border-bottom: 1px dashed var(--hair);
 }
 .todo-item:last-child {
   border-bottom: none;
@@ -170,17 +180,17 @@ watch(currentChild, load)
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #f56c6c;
+  background: var(--alarm);
   margin-top: 6px;
   flex-shrink: 0;
 }
 .todo-title {
   font-size: 14px;
-  color: #303133;
+  color: var(--ink);
 }
 .todo-meta {
   font-size: 12px;
-  color: #909399;
+  color: var(--ink-faint);
   margin-top: 2px;
 }
 .todo-more {

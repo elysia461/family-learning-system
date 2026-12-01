@@ -97,7 +97,10 @@ const trendOption = computed(() => {
     series: subj.map((s) => ({
       name: s,
       type: 'line',
-      smooth: true,
+      smooth: false,
+      symbol: 'circle',
+      symbolSize: 5,
+      itemStyle: { borderColor: '#ffffff', borderWidth: 1 },
       data: dates.map((d) => {
         const g = list.find((x) => x.subject === s && x.examDate === d)
         return g ? g.score : null
@@ -150,7 +153,7 @@ watch(currentChild, load)
 
 <style scoped>
 .weak {
-  color: #f56c6c;
+  color: var(--alarm);
   font-weight: 600;
 }
 </style>

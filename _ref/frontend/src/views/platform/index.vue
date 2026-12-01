@@ -110,7 +110,7 @@ onMounted(load)
 }
 .platform-meta {
   font-size: 13px;
-  color: #909399;
+  color: var(--ink-faint);
   margin-bottom: 4px;
 }
 .platform-actions {

@@ -131,6 +131,47 @@ if (db.prepare('SELECT COUNT(*) AS n FROM users').get().n === 0) {
   seed()
 }
 
+// 演示账号：补一份本周学习时长示例（只在一条记录都没有时写入，绝不覆盖真实数据）
+ensureDemoStudyRecords()
+
+function localDay(d) {
+  const m = String(d.getMonth() + 1).padStart(2, '0')
+  const day = String(d.getDate()).padStart(2, '0')
+  return `${d.getFullYear()}-${m}-${day}`
+}
+
+function ensureDemoStudyRecords() {
+  const user = db.prepare("SELECT id FROM users WHERE username = 'demo'").get()
+  if (!user) return
+  const existing = db.prepare('SELECT COUNT(*) AS n FROM studyRecords WHERE userId = ?').get(user.id)
+  if (existing.n > 0) return
+
+  const nowD = new Date()
+  const diffToMonday = (nowD.getDay() + 6) % 7
+  const monday = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() - diffToMonday)
+  const today = localDay(nowD)
+  // 周一 ~ 周日的示例分钟数，第二个孩子按 0.7 折算
+  const plan = [38, 52, 24, 61, 45, 30, 18]
+  const insert = db.prepare(
+    'INSERT INTO studyRecords (id, userId, childId, day, minutes, updatedAt) VALUES (@id, @userId, @childId, @day, @minutes, @updatedAt)'
+  )
+  ;['c1', 'c2'].forEach((childId, ci) => {
+    plan.forEach((min, i) => {
+      const day = localDay(new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i))
+      if (day > today) return
+      insert.run({
+        id: genId('r'),
+        userId: user.id,
+        childId,
+        day,
+        minutes: Math.round(min * (ci === 0 ? 1 : 0.7)),
+        updatedAt: now(),
+      })
+    })
+  })
+  console.log('已写入演示账号本周学习时长示例')
+}
+
 // 生成递增的时间戳，保证示例数据按顺序展示
 function ts(i) {
   return new Date(Date.UTC(2026, 8, 1, 8, 0, i)).toISOString()

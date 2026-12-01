@@ -6,8 +6,8 @@
     router
     class="sidebar-menu"
     background-color="transparent"
-    text-color="rgba(255,255,255,0.62)"
-    active-text-color="#ffffff"
+    text-color="#55616b"
+    active-text-color="#0a3f72"
   >
     <el-menu-item v-for="item in menus" :key="item.path" :index="item.path">
       <el-icon><component :is="item.icon" /></el-icon>
@@ -60,28 +60,29 @@ const activeMenu = computed(() => route.path)
   height: 44px;
   line-height: 44px;
   margin: 4px 0;
-  border-radius: 10px;
+  border-radius: 0;
   font-size: 14px;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .sidebar-menu :deep(.el-menu-item:hover) {
-  background: rgba(255, 255, 255, 0.07);
-  color: #fff;
+  background: var(--paper-alt);
+  color: var(--ink);
 }
 
 .sidebar-menu :deep(.el-menu-item.is-active) {
-  background: linear-gradient(135deg, #1fb39e, #0d9488);
-  color: #fff;
-  box-shadow: 0 6px 16px -6px rgba(13, 148, 136, 0.6);
+  background: var(--signal-wash);
+  color: var(--signal-deep);
+  box-shadow: none;
 }
 
 .sidebar-menu :deep(.el-menu-item.is-active .el-icon) {
-  color: #fff;
+  color: var(--signal);
 }
 
 .sidebar-menu :deep(.el-icon) {
   font-size: 17px;
+  color: var(--ink-soft);
 }
 
 /* 折叠态居中 */

@@ -24,10 +24,10 @@ const router = useRouter()
 .code {
   font-size: 72px;
   font-weight: 700;
-  color: #c0c4cc;
+  color: var(--hair);
 }
 .msg {
   font-size: 16px;
-  color: #909399;
+  color: var(--ink-faint);
 }
 </style>

@@ -330,7 +330,7 @@ watch(currentChild, load)
   display: block;
   height: 100%;
   border-radius: 4px;
-  background: linear-gradient(90deg, #2ab9a7, #0d9488);
+  background: linear-gradient(90deg, var(--signal-mid), var(--signal));
   transition: width 0.3s ease;
 }
 
@@ -361,7 +361,7 @@ watch(currentChild, load)
 }
 
 .task-row:hover {
-  background: #fafbfc;
+  background: var(--paper-alt);
 }
 
 .task-row.is-done .task-title {
@@ -370,7 +370,7 @@ watch(currentChild, load)
 }
 
 .task-row.is-doing .task-title {
-  color: #1a9e6b;
+  color: #2f7d4f;
 }
 
 .task-cat {
@@ -415,32 +415,32 @@ watch(currentChild, load)
 
 /* ---- 科目 / 分类色调 ---- */
 .tone-rose {
-  background: #fdecec;
-  color: #d63a5a;
+  background: #fbeeec;
+  color: var(--alarm);
 }
 .tone-blue {
   background: #e8f0fd;
-  color: #2f6bd8;
+  color: var(--signal);
 }
 .tone-violet {
-  background: #f1ecfd;
-  color: #7a4fd8;
+  background: var(--signal-wash);
+  color: var(--signal-deep);
 }
 .tone-green {
-  background: #e8f6ee;
-  color: #1a9e6b;
+  background: #eef6f1;
+  color: #2f7d4f;
 }
 .tone-slate {
-  background: #eef1f5;
-  color: #5b6570;
+  background: var(--hair);
+  color: var(--ink-soft);
 }
 .tone-amber {
-  background: #fdf2e3;
-  color: #c07c0a;
+  background: #fbf4e6;
+  color: #a8701c;
 }
 .tone-cyan {
-  background: #e3f4f7;
-  color: #0e8ba1;
+  background: var(--signal-wash);
+  color: var(--signal-mid);
 }
 
 /* ---- 顶栏按钮组 ---- */

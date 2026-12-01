@@ -184,9 +184,9 @@ watch(currentChild, load)
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
-  background: #fafbfc;
+  background: var(--paper-alt);
 }
 .award-photo img {
   max-width: 100%;
@@ -194,27 +194,28 @@ watch(currentChild, load)
   object-fit: contain;
 }
 .award-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--ink-200);
-  transform: translateY(-2px);
+  border-color: var(--signal);
+  box-shadow: none;
+  transform: none;
 }
 .award-icon {
   width: 52px;
   height: 52px;
   margin: 0 auto;
-  border-radius: 14px;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 26px;
-  background: linear-gradient(135deg, #fdf2e3, #fde7c2);
-  color: #d97706;
+  background: #fbf4e6;
+  border: 1px solid var(--gold);
+  color: #8a6a1f;
 }
 .award-title {
   font-size: 15px;
   font-weight: 600;
   margin-top: 12px;
-  color: var(--ink-900);
+  color: var(--ink);
 }
 .award-meta {
   font-size: 12px;
@@ -224,12 +225,12 @@ watch(currentChild, load)
 }
 .award-date {
   font-size: 12px;
-  color: var(--ink-500);
+  color: var(--ink-soft);
   margin-top: 4px;
 }
 .award-desc {
   font-size: 12px;
-  color: var(--ink-400);
+  color: var(--ink-faint);
   margin-top: 6px;
 }
 </style>

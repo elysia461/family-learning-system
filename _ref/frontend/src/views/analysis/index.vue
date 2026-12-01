@@ -83,7 +83,7 @@ watch(currentChild, load)
   gap: 8px;
   padding: 10px 0;
   font-size: 14px;
-  border-bottom: 1px dashed #ebeef5;
+  border-bottom: 1px dashed var(--hair);
 }
 .suggest-item:last-child {
   border-bottom: none;
@@ -95,6 +95,6 @@ watch(currentChild, load)
   margin: 0;
   font-size: 14px;
   line-height: 1.8;
-  color: #303133;
+  color: var(--ink);
 }
 </style>

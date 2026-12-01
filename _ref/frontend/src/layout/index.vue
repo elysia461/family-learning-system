@@ -8,28 +8,10 @@
       @mouseleave="expanded = false"
     >
       <div class="logo">
-        <span class="logo-mark">
-          <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="url(#brandGrad)" />
-            <path
-              d="M16 23V15M16 15c0-3.4-3.2-5.4-6.4-4.3.9 2.9 3.6 4.2 6.4 4.3Zm0 0c0-3.4 3.2-5.4 6.4-4.3-.9 2.9-3.6 4.2-6.4 4.3Z"
-              fill="none"
-              stroke="#fff"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <defs>
-              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2ab9a7" />
-                <stop offset="1" stop-color="#0b6e64" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </span>
+        <span class="logo-mark">LM</span>
         <span v-show="expanded" class="logo-text">
-          <span class="logo-name">成长记</span>
-          <span class="logo-sub">家庭学习管家</span>
+          <span class="logo-name">学习管理系统</span>
+          <span class="logo-sub">家长端 · WEB</span>
         </span>
       </div>
 
@@ -38,6 +20,11 @@
 
     <!-- 右侧主体：固定偏移，不随侧边栏展开而移动 -->
     <div class="body-col">
+      <div class="ticket header-ticket">
+        <span>FAMILY · LEARNING · SYSTEM</span>
+        <span class="ticket-status">WEB CONSOLE</span>
+      </div>
+
       <header class="header">
         <div class="header-left">
           <el-breadcrumb separator="/" class="crumb">
@@ -71,37 +58,88 @@
         </div>
       </header>
 
-      <main class="main">
+      <main ref="mainRef" class="main">
         <router-view v-slot="{ Component }">
           <transition name="fade-slide" mode="out-in">
             <component :is="Component" />
           </transition>
         </router-view>
+
+        <img v-if="!overflow" class="page-doodle" :src="doodle" alt="" />
+
+        <div class="page-foot">
+          <span class="page-foot-text">FAMILY · LEARNING · SYSTEM</span>
+          <span class="page-foot-text foot-data">
+            <img class="foot-doodle" :src="doodleJeep" alt="" />
+            DATA · /api
+          </span>
+        </div>
       </main>
     </div>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import SidebarMenu from './SidebarMenu.vue'
 import ChildSwitcher from './ChildSwitcher.vue'
 import { useUserStore } from '@/stores/user'
 import { useChildrenStore } from '@/stores/children'
+import doodleCloud from '@/assets/doodle/cloud.png'
+import doodleSleep from '@/assets/doodle/sleep.png'
+import doodleMouths from '@/assets/doodle/mouths.png'
+import doodleEnvelope from '@/assets/doodle/envelope.png'
+import doodleBunnies from '@/assets/doodle/bunnies.png'
+import doodleDuck from '@/assets/doodle/duck.png'
+import doodleJeep from '@/assets/doodle/jeep.png'
+
+const DOODLES = {
+  '/dashboard': doodleCloud,
+  '/tasks': doodleSleep,
+  '/grades': doodleMouths,
+  '/analysis': doodleEnvelope,
+  '/awards': doodleBunnies,
+  '/platform': doodleDuck,
+}
+const doodle = computed(() => DOODLES[route.path] || doodleCloud)
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
 const childrenStore = useChildrenStore()
 
+const mainRef = ref(null)
+const overflow = ref(false)
 const expanded = ref(false)
 const currentTitle = computed(() => route.meta.title || '')
 
+// 内容一屏放得下才在右下角贴小图案，内容撑破时自动收起，免得压住卡片
+const measure = () => {
+  const el = mainRef.value
+  if (!el) return
+  overflow.value = el.scrollHeight - el.clientHeight > 16
+}
+
 onMounted(() => {
   childrenStore.fetchChildren()
+  measure()
+  window.addEventListener('resize', measure)
+  setTimeout(measure, 600)
+  setTimeout(measure, 1400)
 })
+
+watch(
+  () => route.path,
+  () => {
+    overflow.value = false
+    nextTick(() => setTimeout(measure, 400))
+    setTimeout(measure, 1000)
+  }
+)
+
+onUnmounted(() => window.removeEventListener('resize', measure))
 
 const onCommand = async (cmd) => {
   if (cmd === 'logout') {
@@ -113,6 +151,9 @@ const onCommand = async (cmd) => {
 </script>
 
 <style scoped>
+.header-ticket {
+  flex-shrink: 0;
+}
 .layout {
   position: relative;
   height: 100vh;
@@ -127,7 +168,8 @@ const onCommand = async (cmd) => {
   bottom: 0;
   width: 72px;
   z-index: 20;
-  background: linear-gradient(180deg, #123a38 0%, #0d2b29 100%);
+  background: var(--paper);
+  border-right: 1px solid var(--hair);
   transition: width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.28s ease;
   display: flex;
@@ -141,16 +183,12 @@ const onCommand = async (cmd) => {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(
-    120% 40% at 50% 0%,
-    rgba(42, 185, 167, 0.14),
-    transparent 60%
-  );
+  background: linear-gradient(180deg, var(--signal-wash) 0%, transparent 42%);
 }
 
 .aside.is-expanded {
   width: 232px;
-  box-shadow: 8px 0 32px rgba(9, 32, 30, 0.28);
+  box-shadow: 6px 0 0 rgba(13, 19, 25, 0.04);
 }
 
 .logo {
@@ -171,8 +209,16 @@ const onCommand = async (cmd) => {
 
 .logo-mark {
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
-  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+  width: 30px;
+  height: 30px;
+  background: var(--signal-deep);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
 .logo-text {
@@ -182,16 +228,17 @@ const onCommand = async (cmd) => {
 }
 
 .logo-name {
-  font-size: 16px;
-  font-weight: 700;
-  color: #fff;
-  letter-spacing: 0.02em;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: 0.6px;
 }
 
 .logo-sub {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.5);
-  margin-top: 3px;
+  font-size: 10px;
+  color: var(--ink-faint);
+  letter-spacing: 1.4px;
+  margin-top: 2px;
 }
 
 /* ---- 右侧主体（固定偏移） ---- */
@@ -204,9 +251,8 @@ const onCommand = async (cmd) => {
 }
 
 .header {
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: saturate(1.2) blur(10px);
-  border-bottom: 1px solid var(--border);
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -224,7 +270,8 @@ const onCommand = async (cmd) => {
 }
 
 .crumb :deep(.el-breadcrumb__inner) {
-  color: var(--ink-400);
+  color: var(--ink-faint);
+  letter-spacing: 0.6px;
   font-weight: 500;
 }
 
@@ -241,7 +288,7 @@ const onCommand = async (cmd) => {
 .header-divider {
   width: 1px;
   height: 22px;
-  background: var(--border);
+  background: var(--hair);
 }
 
 .user-info {
@@ -254,9 +301,11 @@ const onCommand = async (cmd) => {
 }
 
 .user-avatar {
-  background: linear-gradient(135deg, #2ab9a7, #0d9488);
-  color: #fff;
+  border-radius: 0;
+  background: var(--signal-wash);
+  color: var(--signal-deep);
   font-weight: 600;
+  border: 1px solid var(--signal);
 }
 
 .user-name {
@@ -270,10 +319,57 @@ const onCommand = async (cmd) => {
 }
 
 .main {
+  position: relative;
   flex: 1;
   min-height: 0;
-  background: var(--bg);
-  padding: 20px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ground);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 12px 12px;
+  padding: 20px 24px 0;
   overflow: auto;
+}
+
+.page-foot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 2px 12px;
+  border-top: 1px dashed var(--hair);
+}
+
+.page-foot-text {
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  color: var(--ink-faint);
+}
+
+.foot-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.foot-doodle {
+  width: 18px;
+  height: auto;
+  opacity: 0.45;
+}
+
+/* 右下角小图案：只做纸张上的贴纸，不参与排版 */
+.page-doodle {
+  position: absolute;
+  right: 34px;
+  bottom: 74px;
+  max-width: 128px;
+  height: auto;
+  width: auto;
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
 }
 </style>

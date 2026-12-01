@@ -1,56 +1,59 @@
 <template>
   <div class="login-page">
-    <!-- 左侧品牌区 -->
-    <aside class="brand">
-      <div class="brand-glow brand-glow--a" />
-      <div class="brand-glow brand-glow--b" />
+    <!-- 左侧：票面封面 -->
+    <aside class="cover">
+      <div class="cover-art">
+        <img :src="artHeader" alt="" />
+      </div>
 
-      <div class="brand-inner">
-        <div class="brand-logo">
-          <svg viewBox="0 0 32 32" width="40" height="40" aria-hidden="true">
-            <rect width="32" height="32" rx="9" fill="url(#loginGrad)" />
-            <path
-              d="M16 23V15M16 15c0-3.4-3.2-5.4-6.4-4.3.9 2.9 3.6 4.2 6.4 4.3Zm0 0c0-3.4 3.2-5.4 6.4-4.3-.9 2.9-3.6 4.2-6.4 4.3Z"
-              fill="none"
-              stroke="#fff"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-            <defs>
-              <linearGradient id="loginGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#2ab9a7" />
-                <stop offset="1" stop-color="#0b6e64" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
+      <div class="cover-ticket">
+        <span>FAMILY · LEARNING · SYSTEM</span>
+        <span class="cover-ticket-status">{{ mode === 'login' ? 'SIGN IN' : 'SIGN UP' }}</span>
+      </div>
 
-        <h1 class="brand-title">成长记</h1>
-        <p class="brand-sub">家庭学习管家</p>
+      <img class="cover-mark" :src="artTree" alt="" />
 
-        <p class="brand-tagline">
-          把孩子的学习、成绩与成长，<br />
-          温柔地收进一个地方。
+      <div class="cover-body">
+        <h1 class="cover-title">学习管理系统</h1>
+        <p class="cover-sub">家长端 · 与 Web 端共用一套账号</p>
+
+        <p class="cover-tagline">
+          任务、成绩、分析三块拼在一起，<br />
+          就是孩子这一周的样子。
         </p>
 
-        <ul class="brand-points">
-          <li><span class="dot" />学习任务，一目了然</li>
-          <li><span class="dot" />成绩趋势，心中有数</li>
-          <li><span class="dot" />成长印记，值得珍藏</li>
+        <ul class="cover-points">
+          <li><span class="dia" />学习任务，一目了然</li>
+          <li><span class="dia" />成绩趋势，心中有数</li>
+          <li><span class="dia" />成长印记，值得珍藏</li>
         </ul>
       </div>
 
-      <div class="brand-foot">家庭少儿智能学习管理系统</div>
+      <div class="cover-greet">
+        <img :src="artBunnies" alt="" />
+      </div>
+
+      <div class="cover-foot">
+        <div class="cover-seals">
+          <img class="stamp" :src="sealMail" alt="" />
+          <img class="stamp" :src="sealFish" alt="" />
+          <img class="stamp is-sm" :src="sealJeep" alt="" />
+        </div>
+        <span class="cover-foot-text">DATA · /api</span>
+      </div>
     </aside>
 
-    <!-- 右侧表单区 -->
+    <!-- 右侧：登录票 -->
     <main class="form-side">
-      <div class="form-card">
-        <div class="form-head">
-          <h2>{{ mode === 'login' ? '欢迎回来' : '创建账号' }}</h2>
-          <p>{{ mode === 'login' ? '登录后继续管理孩子的学习' : '注册后即可保存孩子的学习数据' }}</p>
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span class="sheet-title">{{ mode === 'login' ? '家长登录' : '注册新账号' }}</span>
+          <span class="sheet-index">01</span>
         </div>
+
+        <p class="sheet-sub">
+          {{ mode === 'login' ? '登录后继续管理孩子的学习' : '注册后即可保存孩子的学习数据' }}
+        </p>
 
         <el-form
           ref="formRef"
@@ -100,6 +103,10 @@
           </div>
         </el-form>
       </div>
+
+      <div class="form-perf"></div>
+
+      <img class="form-doodle" :src="artEnvelope" alt="" />
     </main>
   </div>
 </template>
@@ -110,6 +117,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { User, UserFilled, Lock } from '@element-plus/icons-vue'
 import { useUserStore } from '@/stores/user'
+import artHeader from '@/assets/art-header.jpg'
+import artBunnies from '@/assets/doodle/bunnies.png'
+import artEnvelope from '@/assets/doodle/envelope.png'
+import artTree from '@/assets/art-tree.jpg'
+import sealMail from '@/assets/seal-mail.png'
+import sealFish from '@/assets/seal-fish.png'
+import sealJeep from '@/assets/seal-jeep.png'
 
 const route = useRoute()
 const router = useRouter()
@@ -172,175 +186,309 @@ const onSubmit = async () => {
 
 <style scoped>
 .login-page {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
-  background: #fff;
+  background: var(--ground);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 12px 12px;
 }
 
-/* ---- 品牌区 ---- */
-.brand {
-  flex: 1.05;
+/* ---- 左侧票面 ---- */
+.cover {
+  flex: 1.08;
   min-width: 0;
-  background: linear-gradient(160deg, #0e3a37 0%, #0a2a28 60%, #09221f 100%);
-  color: #fff;
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 0 8%;
+  background: var(--paper);
+  border-right: 1px solid var(--ink);
 }
 
-.brand-glow {
+.cover-mark {
   position: absolute;
-  border-radius: 50%;
-  filter: blur(70px);
-  opacity: 0.5;
-  animation: float-soft 9s ease-in-out infinite;
+  left: 0;
+  bottom: 56px;
+  width: 66%;
+  opacity: 0.08;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 45%, #000 100%);
   pointer-events: none;
 }
 
-.brand-glow--a {
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(42, 185, 167, 0.55), transparent 70%);
-  top: -80px;
-  right: -60px;
-}
-
-.brand-glow--b {
-  width: 300px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.3), transparent 70%);
-  bottom: -60px;
-  left: -40px;
-  animation-delay: -4s;
-}
-
-.brand-inner {
+.cover {
   position: relative;
-  z-index: 1;
-  max-width: 380px;
 }
 
-.brand-logo {
-  margin-bottom: 26px;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+.cover-art {
+  height: 186px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ink);
+  background: var(--paper-alt);
 }
 
-.brand-title {
-  font-size: 34px;
-  font-weight: 700;
+.cover-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+}
+
+.cover-body {
+  flex: 1;
+  padding: 40px 8% 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.cover-ticket {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   margin: 0;
-  letter-spacing: 0.01em;
+  padding: 8px 8%;
+  background: var(--signal-deep);
+  color: #fff;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
-.brand-sub {
+.cover-ticket-status {
+  color: #9fd0ff;
+}
+
+.cover-title {
+  position: relative;
+  margin: 26px 0 0;
+  padding-left: 18px;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--signal-deep);
+}
+
+.cover-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 8px;
+  height: 8px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+
+.cover-sub {
+  margin: 8px 0 0;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: var(--ink-faint);
+}
+
+.cover-tagline {
+  margin: 34px 0 26px;
   font-size: 15px;
-  color: rgba(255, 255, 255, 0.65);
-  margin: 6px 0 0;
+  line-height: 1.9;
+  color: var(--ink-soft);
 }
 
-.brand-tagline {
-  font-size: 16px;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.85);
-  margin: 40px 0 28px;
-}
-
-.brand-points {
+.cover-points {
   list-style: none;
   padding: 0;
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
-.brand-points li {
+.cover-points li {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 13.5px;
+  color: var(--ink);
 }
 
-.brand-points .dot {
+.dia {
   width: 6px;
   height: 6px;
-  border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.2);
+  background: var(--gold);
+  transform: rotate(45deg);
+  flex-shrink: 0;
 }
 
-.brand-foot {
-  position: absolute;
-  bottom: 28px;
-  left: 8%;
-  font-size: 12px;
-  color: rgba(255, 255, 255, 0.35);
-}
-
-/* ---- 表单区 ---- */
-.form-side {
-  flex: 1;
+.cover-greet {
+  padding: 0 8% 6px;
   display: flex;
+  justify-content: flex-start;
+}
+
+.cover-greet img {
+  width: 160px;
+  height: auto;
+  opacity: 0.85;
+}
+
+.cover-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 8% 22px;
+  border-top: 1px dashed var(--hair);
+}
+
+.cover-seals {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cover-foot-text {
+  font-size: 10.5px;
+  letter-spacing: 1.8px;
+  color: var(--ink-faint);
+}
+
+/* ---- 右侧表单 ---- */
+.form-side {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 40px;
-  background: #fbfcfd;
 }
 
-.form-card {
-  width: 360px;
+.sheet-card {
+  position: relative;
+  width: 372px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 22px 22px 24px;
 }
 
-.form-head {
-  margin-bottom: 30px;
+.sheet-card::before,
+.sheet-card::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--signal);
+}
+.sheet-card::before {
+  top: 5px;
+  left: 5px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.sheet-card::after {
+  right: 5px;
+  bottom: 5px;
+  border-left: 0;
+  border-top: 0;
 }
 
-.form-head h2 {
-  font-size: 26px;
-  font-weight: 700;
-  margin: 0;
-  letter-spacing: -0.01em;
-  color: var(--ink-900);
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--hair);
 }
 
-.form-head p {
-  font-size: 14px;
-  color: var(--ink-500);
-  margin: 8px 0 0;
+.sheet-title {
+  position: relative;
+  padding-left: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--ink);
+}
+
+.sheet-index {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 1.6px;
+  color: var(--ink-faint);
+}
+
+.form-doodle {
+  position: absolute;
+  right: 84px;
+  bottom: 64px;
+  width: 76px;
+  height: auto;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.sheet-sub {
+  margin: 12px 0 18px;
+  font-size: 12.5px;
+  letter-spacing: 0.4px;
+  color: var(--ink-faint);
 }
 
 .login-btn {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 4px;
   height: 44px;
-  font-size: 15px;
-  letter-spacing: 0.2em;
+  font-size: 14px;
+  letter-spacing: 0.32em;
 }
 
 .login-tip {
   margin-top: 16px;
   font-size: 12px;
-  color: var(--ink-400);
+  color: var(--ink-faint);
   text-align: center;
+  letter-spacing: 0.3px;
 }
 
 .login-tip .link {
-  color: var(--brand-500);
+  color: var(--signal);
   cursor: pointer;
   margin: 0 2px;
 }
 
 .login-tip .sep {
   margin: 0 6px;
-  color: var(--ink-300);
+  color: var(--hair);
 }
 
-@media (max-width: 768px) {
-  .brand {
+.form-perf {
+  width: 372px;
+  margin-top: 26px;
+  position: relative;
+  border-top: 1px dashed var(--hair);
+}
+
+.form-perf::before,
+.form-perf::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--hair);
+  border-radius: 50%;
+  background: var(--ground);
+}
+.form-perf::before {
+  left: -5px;
+}
+.form-perf::after {
+  right: -5px;
+}
+
+@media (max-width: 900px) {
+  .cover {
     display: none;
   }
 }

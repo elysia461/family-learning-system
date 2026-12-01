@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>seed</title></head>
+<body style="font:14px sans-serif;padding:24px">
+<script>
+(async () => {
+  try {
+    const q = new URLSearchParams(location.search)
+    const to = q.get('to') || '/dashboard'
+    const r = await fetch('/api/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: 'demo', password: 'demo123' })
+    })
+    const j = await r.json()
+    if (j && j.code === 0) {
+      localStorage.setItem('token', j.data.token)
+      localStorage.setItem('userInfo', JSON.stringify(j.data.userInfo))
+      location.replace(to)
+    } else {
+      document.body.textContent = 'seed failed: ' + JSON.stringify(j)
+    }
+  } catch (e) {
+    document.body.textContent = 'seed error: ' + e.message
+  }
+})()
+</script>
+</body>
+</html>

@@ -178,8 +178,6 @@ fun MineTab(vm: AppViewModel) {
                 style = MaterialTheme.typography.bodySmall,
                 color = Ink
             )
-            HairRule()
-            HintText("界面皮肤：蓝白图纸风（细线框 + 等宽字距 + 线性图标）")
         }
 
         Box(

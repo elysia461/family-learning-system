@@ -205,7 +205,7 @@ const submit = async () => {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #2ab9a7, #0d9488);
+  background: linear-gradient(135deg, var(--signal-mid), var(--signal));
   color: #fff;
   font-size: 14px;
   font-weight: 600;
