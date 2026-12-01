@@ -9,6 +9,8 @@
 FamilyLearningAndroid/   安卓端（Jetpack Compose），DESIGN.md 是视觉规范
 _ref/backend/            Node + Express + SQLite，端口 8080，同时托管前端构建产物
 _ref/frontend/           Vue 3 + Vite + Element Plus 网页端，dev 端口 5173
+docs/screenshots/        界面截图
+tools/                   辅助脚本（截图等）
 ```
 
 ## 跑起来
@@ -37,15 +39,35 @@ npm run build      # 产物进 dist/，后端直接托管
 
 ## 界面
 
-| 网页端首页 | 成绩趋势 |
-| --- | --- |
-| ![首页](w2_dash.png) | ![成绩](w4_grade.png) |
+**网页端**
 
-| 登录 | 电子奖状 |
+| 登录 | 首页概览 |
 | --- | --- |
-| ![登录](w1_login.png) | ![奖状](w6_awards.png) |
+| ![登录](docs/screenshots/w1_login.png) | ![首页](docs/screenshots/w2_dash.png) |
 
-安卓端截图见 `a1_login.png` ~ `a5_mine.png`。
+| 学习任务 | 成绩与学习 |
+| --- | --- |
+| ![任务](docs/screenshots/w3_task.png) | ![成绩](docs/screenshots/w4_grade.png) |
+
+| AI 智能分析 | 电子奖状 |
+| --- | --- |
+| ![分析](docs/screenshots/w5_analysis.png) | ![奖状](docs/screenshots/w6_awards.png) |
+
+| 第三方平台接入 | |
+| --- | --- |
+| ![平台](docs/screenshots/w7_platform.png) | |
+
+**安卓端**
+
+| 登录 | 首页 | 任务 |
+| --- | --- | --- |
+| ![登录](docs/screenshots/a1_login.png) | ![首页](docs/screenshots/a2_home.png) | ![任务](docs/screenshots/a3_task.png) |
+
+| 成绩 | 我的 |
+| --- | --- |
+| ![成绩](docs/screenshots/a4_grade.png) | ![我的](docs/screenshots/a5_mine.png) |
+
+截图可用 `tools/shots8080.sh` 重新生成（Edge headless 走 8080 静态托管）。
 
 ## 说明
 
