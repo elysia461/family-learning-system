@@ -1,0 +1,10 @@
+# 本地运行产物（不进仓库）
+_server.log
+_*.univer
+_edgeprof*/
+_shots/
+_deck_shots*/
+
+# 运行时上传的奖状照片（数据库只存路径）
+uploads/*
+!uploads/.gitkeep
