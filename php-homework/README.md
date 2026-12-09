@@ -1,7 +1,7 @@
 # 少儿学习管理系统 · PHP + MySQL 版
 
 数据库课程大作业（实验 15、17-18：数据库 Web 应用软件系统设计开发）。
-把移动端 App 的「蓝白图纸风」界面搬到浏览器里：家长管理多个孩子的学习任务、成绩、学习时长、
+一个家长侧的 Web 系统：管理多个孩子的学习任务、成绩、学习时长、
 电子奖状与第三方平台同步，数据全部落在 MySQL（MariaDB）里。
 
 - 技术栈：**PHP 8.3（服务端渲染） + MySQL/MariaDB 10.11 + 原生 HTML/CSS/JS + ECharts**
@@ -32,7 +32,7 @@ php-homework/
 │   ├── study_time.php   本周每天学习时长（JSON）
 │   └── grade_trend.php  各科成绩趋势（JSON）
 ├── assets/
-│   ├── css/app.css      设计令牌 + 全部组件样式
+│   ├── css/app.css      颜色/字号变量 + 全部组件样式
 │   ├── js/app.js        ECharts 主题、弹层、确认框、贴纸自适应
 │   ├── vendor/echarts.min.js
 │   └── img/             插画、印章、角落贴纸
@@ -138,8 +138,18 @@ python tests/smoke_test.py
 3. **`is_current` 标记当前孩子**：库里存 + 会话存，切浏览器不用重选；删除当前孩子时自动补位。
 4. **安全**：PDO 预处理防注入、`htmlspecialchars` 防 XSS、CSRF 令牌、bcrypt 存密码、
    上传做类型与大小双校验。
-5. **界面**：复用移动端的 12px 坐标纸、1px 墨线卡片 + 四角蓝色内括号、深蓝票根条、金色菱形，
-   颜色与排版集中在 `assets/css/app.css` 顶部令牌里，改一处全站生效。
+5. **样式集中管理**：颜色、字号、间距与组件样式写在 `assets/css/app.css` 顶部的变量区，
+   页面只引用类名，换配色或调整密度改一处即可全站生效。
+
+## 小组分工
+
+| 成员 | 负责 | 主要交付物 |
+| --- | --- | --- |
+| 杨海真 | 数据库设计与后端实现 | `sql/schema.sql`、`sql/seed.sql`、`lib/boot.php`、`lib/layout.php`、`api/*.php` |
+| 陈晓玲 | 页面实现与交互 | 7 个业务页面、`assets/css/app.css`、`assets/js/app.js` |
+| 黄悦淳 | 需求、测试与文档 | `docs/01–04`、`tests/smoke_test.py`、答辩 PPT |
+
+讲解分工见 [docs/04-答辩提纲.md](docs/04-答辩提纲.md)。
 
 ## 文档
 

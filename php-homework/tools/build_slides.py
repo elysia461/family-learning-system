@@ -1,4 +1,4 @@
-"""生成答辩 PPT（蓝白图纸风）—— python-pptx 构建，16:9。
+"""生成答辩 PPT（数据库大作业）—— python-pptx 构建，16:9。
 
 用法：
     python tools/build_slides.py
@@ -154,7 +154,7 @@ def s01(prs):
 
     hline(s, 0.9, 3.36, 7.4, INK, 1.0)
     text(s, 0.9, 3.56, 7.4, 0.9,
-         "把移动端的「蓝白图纸风」界面搬到浏览器里：\n任务、成绩、学习时长、奖状与平台同步，数据全部落在 MySQL。",
+         "一个家长侧 Web 系统，把多个孩子的学习数据收在一处：\n任务、成绩、学习时长、奖状与平台同步，全部落在 MySQL。",
          12.5, SOFT, spacing=1.55)
 
     # 三联指标
@@ -165,19 +165,20 @@ def s01(prs):
         text(s, x, 5.56, 2.3, 0.3, label, 10, SOFT)
 
     hline(s, 0.9, 6.5, 7.4, HAIR)
-    text(s, 0.9, 6.62, 7.4, 0.5, "数据库系统 · 实验 15、17-18 综合大作业\n杨海真 · 深圳技术大学 大数据与互联网学院 · 物联网工程 2024 级", 9.5, SOFT, spacing=1.4)
+    text(s, 0.9, 6.58, 8.2, 0.6, "数据库系统 · 实验 15、17-18 综合大作业\n杨海真 · 陈晓玲 · 黄悦淳　|　深圳技术大学 大数据与互联网学院 · 物联网工程 2024 级", 9.2, SOFT, spacing=1.4)
 
     # 右侧信息卡
     rect(s, 9.55, 1.35, 3.3, 4.85, fill=PAPER, line=INK, lw=1.0)
     vline(s, 9.55 + 0.14, 1.35 + 0.14, 0.9, BLUE, 1.6)
     hline(s, 9.55 + 0.14, 1.35 + 0.14, 0.9, BLUE, 1.6)
     mono_caps(s, 9.78, 1.6, 2.9, "CONTENTS", 9, FAINT)
-    items = ["01  背景与目标", "02  系统架构", "03  功能结构", "04  数据库设计", "05  关键 SQL", "06  界面演示", "07  测试与安全"]
+    items = ["01  背景与目标", "02  系统架构", "03  功能结构", "04  数据库设计",
+             "05  关键 SQL", "06  三人分工", "07  现场演示", "08  测试与安全"]
     for i, it in enumerate(items):
-        y = 1.98 + i * 0.56
-        text(s, 9.78, y, 2.9, 0.34, it, 11.5, INK, i < 5, SANS)
+        y = 1.96 + i * 0.5
+        text(s, 9.78, y, 2.9, 0.3, it, 10.8, INK, True, SANS)
         if i < len(items) - 1:
-            hline(s, 9.78, y + 0.42, 2.86, HAIR)
+            hline(s, 9.78, y + 0.38, 2.86, HAIR)
     return s
 
 
@@ -213,7 +214,7 @@ def s02(prs):
     # 右侧目标卡：范围
     rect(s, 7.55, 3.95, 5.3, 2.55, fill=WASH, line=None)
     mono_caps(s, 7.8, 4.11, 4.8, "SCOPE", 9, NAVY)
-    rows = [("载体", "Web（PC 浏览器）"), ("角色", "家长"), ("不做", "学生端 / 真实平台对接 / 移动端"), ("数据库", "MySQL 8（开发用 MariaDB 10.11）")]
+    rows = [("载体", "Web（PC 浏览器）"), ("角色", "家长"), ("不做", "学生端 / 真实第三方授权 / 消息推送"), ("数据库", "MySQL 8（开发用 MariaDB 10.11）")]
     for i, (k, v) in enumerate(rows):
         y = 4.4 + i * 0.5
         text(s, 7.8, y, 0.9, 0.3, k, 10, NAVY, True)
@@ -438,37 +439,49 @@ ON DUPLICATE KEY UPDATE
     return s
 
 
-# ------------------------------------------------------------ 8. 界面
+# ---------------------------------------------------------- 8. 三人分工
 def s08(prs):
     s = blank(prs)
-    slide_head(s, "INTERFACE", "界面：移动端的图纸风，搬到 1440 宽的屏幕上", "同一套令牌：坐标纸、墨线卡片、四角括号、深蓝票根、金色菱形。", 8)
+    slide_head(s, "TEAM", "三人分工：一个人一条线，最后在联调时合上",
+               "杨海真负责数据与服务端，陈晓玲负责页面与交互，黄悦淳负责需求、测试与文档。", 8)
 
-    shots = [("01_dashboard.png", "本周概览"), ("02_tasks.png", "学习任务"),
-             ("03_grades.png", "成绩与学习"), ("05_awards.png", "电子奖状")]
-    for i, (f, cap) in enumerate(shots):
-        col, row = i % 2, i // 2
-        x = 0.5 + col * 3.62
-        y = 1.8 + row * 2.5
-        pic = s.shapes.add_picture(os.path.join(HERE, "docs", "screenshots", f),
-                                   Inches(x), Inches(y), width=Inches(3.4))
-        pic.line.color.rgb = INK
-        pic.line.width = Pt(0.75)
-        mono_caps(s, x, y + pic.height.inches + 0.03, 3.3, cap, 8.2, FAINT)
-
-    # 右侧：设计语言
-    rect(s, 8.15, 1.92, 4.7, 4.55, fill=WASH)
-    mono_caps(s, 8.38, 2.08, 4.2, "DESIGN  TOKENS", 9, NAVY)
-    rules = [
-        ("纸面", "12px 双向坐标纸，冷白 #F4F8FC 打底"),
-        ("卡片", "1px 墨线 + 四角蓝色内括号，圆角为 0"),
-        ("票根", "顶栏与登录页用 SignalDeep #0A3F72 通栏"),
-        ("强调", "金色只做 7px 小菱形，不做彩色阴影"),
-        ("贴纸", "≤128px，内容超一屏自动隐藏"),
+    people = [
+        ("杨海真", "组长 · 数据库与后端",
+         ["9 表 1 视图：主外键、唯一索引、CHECK 与级联策略",
+          "PDO 数据访问层、登录鉴权（bcrypt + 会话）",
+          "CSRF 校验、上传校验、两个统计接口",
+          "交付 sql/schema.sql、sql/seed.sql、lib/boot.php"]),
+        ("陈晓玲", "页面实现与交互",
+         ["7 个业务页面的模板结构、列表与表单",
+          "弹层新增 / 编辑、状态下拉、筛选与二次确认",
+          "ECharts 趋势图接入（两个 JSON 接口取数）",
+          "交付 7 个页面、assets/css/app.css、assets/js/app.js"]),
+        ("黄悦淳", "需求、测试与文档",
+         ["需求分析：19 条用例、业务规则与验收标准",
+          "20 条自动化测试脚本、缺陷复现与回归",
+          "测试记录、答辩 PPT 与讲解节奏",
+          "交付 docs/01–04、tests/smoke_test.py"]),
     ]
-    for i, (k, v) in enumerate(rules):
-        y = 2.42 + i * 0.78
-        text(s, 8.38, y, 0.8, 0.28, k, 10, NAVY, True)
-        text(s, 9.15, y, 3.5, 0.55, v, 9, NAVY, spacing=1.35)
+    for i, (name, role, bullets) in enumerate(people):
+        x = 0.5 + i * 4.17
+        rect(s, x, 1.95, 3.95, 3.25, fill=PAPER, line=INK, lw=0.9)
+        rect(s, x, 1.95, 3.95, 0.07, fill=BLUE)
+        text(s, x + 0.22, 2.12, 3.4, 0.42, name, 15, NAVY, True)
+        mono_caps(s, x + 0.22, 2.55, 3.4, role, 8.5, GOLD)
+        hline(s, x + 0.22, 2.78, 3.5, HAIR)
+        for j, b in enumerate(bullets):
+            text(s, x + 0.22, 2.86 + j * 0.56, 3.55, 0.5, "·  " + b, 8.6, SOFT, spacing=1.2)
+
+    rect(s, 0.5, 5.4, 12.33, 1.42, fill=WASH)
+    mono_caps(s, 0.75, 5.54, 4.0, "讲解分工  /  10 分钟", 9, NAVY)
+    plan = [("杨海真", "P2 背景 · P3 架构 · P5 E-R\nP6 表结构 · P7 关键 SQL", "约 4.5 分钟"),
+            ("陈晓玲", "P4 七块功能 · P9 现场演示\n（增 / 改 / 删 / 联动）", "约 3.5 分钟"),
+            ("黄悦淳", "P10 测试与安全\nP11 总结与展望", "约 2 分钟")]
+    for i, (who, what, dur) in enumerate(plan):
+        x = 0.75 + i * 4.05
+        text(s, x, 5.78, 3.8, 0.28, who, 10.5, NAVY, True)
+        text(s, x, 6.06, 3.8, 0.5, what, 8.2, NAVY, spacing=1.25)
+        mono_caps(s, x + 2.35, 6.4, 1.5, dur, 7.6, FAINT)
     return s
 
 
@@ -501,7 +514,7 @@ def s09(prs):
 # ------------------------------------------------------- 10. 测试与安全
 def s10(prs):
     s = blank(prs)
-    slide_head(s, "TEST  /  SECURITY", "测试与安全", "20 条自动化用例 + 8 页视觉复查；发现问题 5 个，全部修复后回归通过。", 10)
+    slide_head(s, "TEST  /  SECURITY", "测试与安全", "20 条自动化用例 + 8 个页面逐一复查；发现问题 5 个，全部修复后回归通过。", 10)
 
     # 左：测试统计
     rect(s, 0.5, 1.96, 4.0, 4.6, fill=PAPER, line=HAIR, lw=1.0)
@@ -547,13 +560,13 @@ def s10(prs):
 # ------------------------------------------------------------ 11. 总结
 def s11(prs):
     s = blank(prs)
-    slide_head(s, "SUMMARY", "把约束放进数据库，把界面交给一套令牌", "", 11)
+    slide_head(s, "SUMMARY", "把约束放进数据库，把统计交给 SQL", "", 11)
 
     text(s, 0.5, 1.96, 7.6, 2.4,
          "一个家长可以管理多个孩子的学习全流程：\n"
          "任务、成绩、学习时长、奖状、平台同步，全部落在 9 张 MySQL 表里；\n"
          "页面用 PHP 服务端渲染，图表走两个 JSON 接口；\n"
-         "界面复用移动端的设计令牌，两端看起来是同一个产品。",
+         "统计口径统一写在 SQL 里（WEEKDAY、ROUND、LEFT JOIN），页面只负责展示。",
          12.5, INK, spacing=1.7)
 
     cols = [("9 表 + 1 视图", "users / children / subjects / tasks\ngrades / awards / platforms\nsync_records / study_records"),
