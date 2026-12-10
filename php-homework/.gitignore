@@ -8,3 +8,4 @@ _deck_shots*/
 # 运行时上传的奖状照片（数据库只存路径）
 uploads/*
 !uploads/.gitkeep
+_crop_*.png
